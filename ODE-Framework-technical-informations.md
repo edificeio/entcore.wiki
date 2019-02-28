@@ -1,4 +1,4 @@
-# Useful link 
+# Useful links 
 
 * [Referential Manual](https://github.com/opendigitaleducation/reference-manual)
 
@@ -9,6 +9,7 @@ Here are listed topics that need time to think, test and discuss before that we'
 * Integration Test
 * End-to-End Test
 * CSS Building
+* UI Guideline (CSS & Components)
 
 # Planned Topics
 
