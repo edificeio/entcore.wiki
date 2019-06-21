@@ -3,6 +3,7 @@ We use this wiki to write relevant ideas and stuffs about ODE Frmaework's follow
 # Useful links 
 
 * [Referential Manual](https://github.com/opendigitaleducation/reference-manual)
+* [Things to know before build in MacOS](../Build-tips-(MacOS))
 
 # Study Topics
 
