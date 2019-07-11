@@ -11,8 +11,9 @@ Here are listed topics that need time to think, test and discuss before that we'
 
 * [[Integration Test]]
 * [[End-to-End Test]]
-* CSS Building
+* [[CSS Building]]
 * UI Guideline (CSS & Components)
+* [[Cross-framework UI Component]] 
 
 # Planned Topics
 
