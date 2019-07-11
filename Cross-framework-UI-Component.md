@@ -1,5 +1,9 @@
 # Test avec Lit-Element @SLedunois 08/07/2019
 
+---
+> Tester Lit-Element avec ReactJS, VueJS et Angular2+
+---
+
 ##  Installer Lit-Element
 
 Pour utiliser Lit-Element, il faut installer :
@@ -111,6 +115,10 @@ Lors de l'expérimentation, un problème de compatibilité entre AngularJS et li
 Ainsi, à chaque modification par le binding Angular, on retrouve cette erreur : 
 > VM1408:1 Uncaught SyntaxError: Unexpected token g in JSON at position 1
 
+Le problème intervient dans la fonction d'update au niveau du data binding, plus précisément : https://github.com/Polymer/lit-element/blob/master/src/lib/updating-element.ts#L155
+
+Lors d'une modification de la donnée, les propriétés du composant de type `Object` et `Array` sont soumis à un `JSON.parse`.Cependant, lors du repaint par Angular, l'updater de Lit Element semble intercepter la valeur décrite dans l'HTML et tente donc de parser `[[myValue]]` générant l'erreur précédente.
+
 La solution trouvée est d'utiliser une bibliothèque d'aide trouvée sur internet (et surement non maintenue) : https://github.com/oriweingart/ng-lit
 
 Il suffirait ainsi de modifier les composants créés et d'y ajouter un appel à NgLit : 
@@ -143,3 +151,5 @@ export const element = {
 };
 
 ```
+
+Pour rendre cross framework et rétro-compatible (pour les applications AngularJS) l'infra front, il faudrait forker la librairie ngLit et la modifier pour que la surcharge de LitElement ne s'effectue que lorsque l'application utilisée est une application AngularJS. 
